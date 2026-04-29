@@ -1,89 +1,45 @@
-const NavBar = () => {
+import { Link } from "react-router-dom";
+
+const Menu = () => {
   return (
-    <div>
-      <ul className="menu xl:menu-horizontal bg-base-200 rounded-box lg:min-w-max">
-        <li>
-          <a>Solutions</a>
-          <ul>
-            <li>
-              <a>Design</a>
-            </li>
-            <li>
-              <a>Development</a>
-            </li>
-            <li>
-              <a>Hosting</a>
-            </li>
-            <li>
-              <a>Domain register</a>
-            </li>
-          </ul>
+    <div className="text-gray-200 z-50 h-screen bg-[#1C1C1C] p-4 cursor-pointer">
+      <h2 className="pb-8 flex justify-center text-2xl">Menu</h2>
+      <ul>
+        <li className="pb-2 mb-2">
+          <details open>
+            <summary>
+              <Link to={"/cvs"}>CV</Link>
+            </summary>
+            <ul className="pl-4 pt-2">
+              <li>Expériences</li>
+              <li>Compétences</li>
+              <li>Formations</li>
+            </ul>
+          </details>
         </li>
-        <li>
-          <a>Enterprise</a>
-          <ul>
-            <li>
-              <a>CRM software</a>
-            </li>
-            <li>
-              <a>Marketing management</a>
-            </li>
-            <li>
-              <a>Security</a>
-            </li>
-            <li>
-              <a>Consulting</a>
-            </li>
-          </ul>
+        <li className="pb-2 mb-2">
+          <Link to={"/templates"}>Templates</Link>
         </li>
-        <li>
-          <a>Products</a>
-          <ul>
-            <li>
-              <a>UI Kit</a>
-            </li>
-            <li>
-              <a>WordPress themes</a>
-            </li>
-            <li>
-              <a>WordPress plugins</a>
-            </li>
-            <li>
-              <a>Open source</a>
-              <ul>
-                <li>
-                  <a>Auth management system</a>
-                </li>
-                <li>
-                  <a>VScode theme</a>
-                </li>
-                <li>
-                  <a>Color picker app</a>
-                </li>
-              </ul>
-            </li>
-          </ul>
+        <li className="pb-2 mb-2">
+          <Link to={"/applications"}>Candidatures</Link>
         </li>
-        <li>
-          <a>Company</a>
-          <ul>
-            <li>
-              <a>About us</a>
-            </li>
-            <li>
-              <a>Contact us</a>
-            </li>
-            <li>
-              <a>Privacy policy</a>
-            </li>
-            <li>
-              <a>Press kit</a>
-            </li>
-          </ul>
+        <li className="pb-2 mb-2">
+          <Link to={"/job-offers"}>Offres d'emploi stockées </Link>
+        </li>
+        <li className="pb-2 mb-2">
+          <Link to={"/enterprises"}> Entreprises stockées</Link>
+        </li>
+        <li className="pb-2 mb-2">
+          <details open>
+            <summary>Préparation à un entretien</summary>
+            <ul className="pl-4 pt-2">
+              <li>Questions</li>
+              <li>Notes perso</li>
+            </ul>
+          </details>
         </li>
       </ul>
     </div>
   );
 };
-
-export default NavBar;
+export default Menu;

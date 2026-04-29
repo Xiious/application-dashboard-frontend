@@ -1,16 +1,95 @@
 import { Route, Routes } from "react-router-dom";
-import Home from "./pages/Home";
-// import Menu from "./components/Menu";
-// import "./App.css";
+import { LoginPage, SignupPage } from "./pages/auth";
+import { PublicRoute, PrivateRoute } from "./guards";
+import { PublicLayout, PrivateLayout } from "./layouts";
+import { Home, PrivateHome, NotFoundPage } from "./pages";
+
+import {
+  JobOfferDetailsPage,
+  JobOfferCreatePage,
+  JobOfferEditPage,
+  JobOfferListPage,
+} from "./pages/job-offer";
+
+import {
+  EnterpriseCreatePage,
+  EnterpriseDetailsPage,
+  EnterpriseEditPage,
+  EnterpriseListPage,
+} from "./pages/enterprise";
+
+import {
+  CvListPage,
+  CvDetailsPage,
+  CvCreatePage,
+  CvEditPage,
+} from "./pages/cv";
+
+import {
+  TemplateListPage,
+  TemplateDetailsPage,
+  TemplateCreatePage,
+  TemplateEditPage,
+} from "./pages/template";
+
+import {
+  ApplicationListPage,
+  ApplicationDetailsPage,
+  ApplicationCreatePage,
+  ApplicationEditPage,
+} from "./pages/application";
 
 function App() {
   return (
-    <>
-      {/* <Menu /> */}
-      <Routes>
+    <Routes>
+      <Route element={<PublicLayout />}>
         <Route path="/" element={<Home />} />
-      </Routes>
-    </>
+        <Route element={<PublicRoute />}>
+          <Route path="/signup" element={<SignupPage />} />
+          <Route path="/login" element={<LoginPage />} />
+        </Route>
+      </Route>
+
+      <Route element={<PrivateRoute />}>
+        <Route element={<PrivateLayout />}>
+          <Route path="/dashboard" element={<PrivateHome />} />
+          <Route path="/job-offers">
+            <Route index element={<JobOfferListPage />} />
+            <Route path=":id" element={<JobOfferDetailsPage />} />
+            <Route path="new" element={<JobOfferCreatePage />} />
+            <Route path=":id/edit" element={<JobOfferEditPage />} />
+          </Route>
+
+          <Route path="/enterprises">
+            <Route index element={<EnterpriseListPage />} />
+            <Route path=":id" element={<EnterpriseDetailsPage />} />
+            <Route path="new" element={<EnterpriseCreatePage />} />
+            <Route path=":id/edit" element={<EnterpriseEditPage />} />
+          </Route>
+
+          <Route path="/cvs">
+            <Route index element={<CvListPage />} />
+            <Route path=":id" element={<CvDetailsPage />} />
+            <Route path="new" element={<CvCreatePage />} />
+            <Route path=":id/edit" element={<CvEditPage />} />
+          </Route>
+
+          <Route path="/templates">
+            <Route index element={<TemplateListPage />} />
+            <Route path=":id" element={<TemplateDetailsPage />} />
+            <Route path="new" element={<TemplateCreatePage />} />
+            <Route path=":id/edit" element={<TemplateEditPage />} />
+          </Route>
+          <Route path="/applications">
+            <Route index element={<ApplicationListPage />} />
+            <Route path=":id" element={<ApplicationDetailsPage />} />
+            <Route path="new" element={<ApplicationCreatePage />} />
+            <Route path=":id/edit" element={<ApplicationEditPage />} />
+          </Route>
+        </Route>
+      </Route>
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
   );
 }
 

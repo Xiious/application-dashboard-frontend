@@ -1,2 +1,29 @@
 @import "tailwindcss";
 @plugin "daisyui";
+
+:root {
+  background-image: url("../src/assets/bg.png");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.private-layout {
+  display: grid;
+  grid-template:
+    "navbar navbar navbar" 64px
+    "menu main main" 1fr
+    "menu main main" 1fr
+    / 250px 1fr 1fr;
+}
+
+.area-navbar {
+  grid-area: navbar;
+}
+.area-menu {
+  grid-area: menu;
+}
+.area-main {
+  grid-area: main;
+}

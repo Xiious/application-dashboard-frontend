@@ -1,6 +1,5 @@
-// import { useForm, type SubmitHandler } from "react-hook-form";
 import { FiUserPlus } from "react-icons/fi";
-import Button from "../components/ui/Button";
+import LinkButton from "../components/ui/LinkButton";
 
 const Home = () => {
   return (
@@ -8,12 +7,10 @@ const Home = () => {
       <img
         src="../src/assets/logo_apd.png"
         alt="logo"
-        className=" mt-4 min-h-25 max-h-100 bg-base-200 border border-base-content/20"
+        className=" mt-4 min-h-25 max-h-100 bg-transparent"
       />
-
       <div className="flex flex-col gap-4">
-        <Button>
-          {" "}
+        <LinkButton to={"/login"}>
           <svg
             aria-label="Email icon"
             width="16"
@@ -32,12 +29,12 @@ const Home = () => {
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
             </g>
           </svg>
-          Connexion par email
-        </Button>
-        <Button>
+          Connexion
+        </LinkButton>
+        <LinkButton to={"/signup"}>
           <FiUserPlus />
           Inscription
-        </Button>
+        </LinkButton>
       </div>
     </div>
   );
