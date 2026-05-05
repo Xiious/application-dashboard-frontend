@@ -7,4 +7,6 @@ export interface IJobOffer {
   location: string | null;
   technologies: string[] | null;
   salary: string | null;
+  createdAt?: string;
+  updatedAt?: string;
 }

@@ -1,13 +1,13 @@
 import type { IJobOffer } from "../../types/jobOffer.types";
+import Generic from "./Generic";
 
 interface IJobOfferInfo {
   jobOffer: IJobOffer;
 }
 export const JobOffer = ({ jobOffer }: IJobOfferInfo) => {
   return (
-    <div className="flex flex-col gap-6 mb-6 w-full">
-      <div className=" p-4 h-2/6 bg-[#1C1C1C] rounded-xl border border-[#C1C1C1]/40">
-        <h2 className="flex pb-4">Offre d'emploi :</h2>
+    <div className="mb-6">
+      <Generic title="Offre d'emploi :" className="h-2/6">
         <ul>
           <li>Lien vers l'offre : {jobOffer.source_link}</li>
           <li>Intitulé : {jobOffer.title}</li>
@@ -17,7 +17,7 @@ export const JobOffer = ({ jobOffer }: IJobOfferInfo) => {
           <li>technologies : {jobOffer.technologies}</li>
           <li>Salaire :{jobOffer.salary}</li>
         </ul>
-      </div>
+      </Generic>
     </div>
   );
 };
