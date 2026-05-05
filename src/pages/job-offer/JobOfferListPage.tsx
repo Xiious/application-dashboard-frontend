@@ -13,7 +13,7 @@ const JobOfferListPage = () => {
     getData();
   });
   return (
-    <div className="h-full flex-row p-6 gap-6 rounded-tl-xl border-t border-l border-[#C1C1C1]/40">
+    <div className="flex-row p-12 rounded-tl-xl">
       {jobOffers.length > 0 &&
         jobOffers.map((item: IJobOffer) => (
           <JobOffer key={item.id} jobOffer={item} />

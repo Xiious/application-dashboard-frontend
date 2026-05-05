@@ -17,7 +17,7 @@ export const useLastItem = <T>(
         });
         setLastestItem(sortedData[0] || null);
       } catch (error) {
-        console.error("Erreur d'extraction : ", error);
+        console.error(error);
       }
     };
     sortAndExtractData();
