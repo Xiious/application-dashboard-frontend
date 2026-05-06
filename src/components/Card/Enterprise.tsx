@@ -4,7 +4,7 @@ import Generic from "./Generic";
 interface IEnterpriseInfo {
   enterprise: IEnterprise;
 }
-export const Enterprise = ({ enterprise }: IEnterpriseInfo) => {
+const Enterprise = ({ enterprise }: IEnterpriseInfo) => {
   return (
     <Generic title="Entreprise :" className="h-full mb-6">
       <ul className="flex flex-col gap-2">
@@ -18,3 +18,4 @@ export const Enterprise = ({ enterprise }: IEnterpriseInfo) => {
     </Generic>
   );
 };
+export default Enterprise;

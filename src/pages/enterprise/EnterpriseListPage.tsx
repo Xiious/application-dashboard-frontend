@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { Enterprise } from "../../components/Card/Enterprise";
 import type { IEnterprise } from "../../types/enterprise.types";
 import { mockEnterprises } from "../../DB/dbEnterprise";
+import { Enterprise } from "../../components/Card";
 
 const JobOfferListPage = () => {
   const [Enterprises, setJobOffers] = useState<IEnterprise[]>([]);

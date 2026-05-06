@@ -1,12 +1,9 @@
 import { Link } from "react-router-dom";
-import { JobOffer } from "../components/Card/JobOffer";
 import { mockJobOffers } from "../DB/dbJobOffer";
 import { mockEnterprises } from "../DB/dbEnterprise";
 import { useLastItem } from "../hooks/useLastItem";
-import type { IJobOffer } from "../types/jobOffer.types";
-import Generic from "../components/Card/Generic";
-import { Enterprise } from "../components/Card/Enterprise";
-import type { IEnterprise } from "../types/enterprise.types";
+import { JobOffer, Enterprise, Generic } from "../components/Card";
+import type { IEnterprise, IJobOffer } from "../types";
 
 const getJobOffers = async () => mockJobOffers;
 const getEnterprises = async () => mockEnterprises;

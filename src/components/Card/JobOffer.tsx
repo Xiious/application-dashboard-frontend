@@ -4,7 +4,7 @@ import Generic from "./Generic";
 interface IJobOfferInfo {
   jobOffer: IJobOffer;
 }
-export const JobOffer = ({ jobOffer }: IJobOfferInfo) => {
+const JobOffer = ({ jobOffer }: IJobOfferInfo) => {
   return (
     <Generic title="Offre d'emploi :" className="h-full overflow-hidden mb-6">
       <ul className="flex flex-col gap-2">
@@ -19,3 +19,4 @@ export const JobOffer = ({ jobOffer }: IJobOfferInfo) => {
     </Generic>
   );
 };
+export default JobOffer;

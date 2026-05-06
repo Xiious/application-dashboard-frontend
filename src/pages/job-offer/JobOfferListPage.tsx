@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { JobOffer } from "../../components/Card/JobOffer";
 import type { IJobOffer } from "../../types/jobOffer.types";
 import { mockJobOffers } from "../../DB/dbJobOffer";
+import { JobOffer } from "../../components/Card";
 
 const JobOfferListPage = () => {
   const [jobOffers, setJobOffers] = useState<IJobOffer[]>([]);
