@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { JobOffer } from "../../components/ui/JobOffer";
 import type { IJobOffer } from "../../types/jobOffer.types";
 import { mockJobOffers } from "../../DB/dbJobOffer";
+import { JobOffer } from "../../components/Card";
 
 const JobOfferListPage = () => {
   const [jobOffers, setJobOffers] = useState<IJobOffer[]>([]);
@@ -13,7 +13,7 @@ const JobOfferListPage = () => {
     getData();
   });
   return (
-    <div className="h-full flex-row p-6 gap-6 rounded-tl-xl border-t border-l border-[#C1C1C1]/40">
+    <div className="flex-row p-12 rounded-tl-xl">
       {jobOffers.length > 0 &&
         jobOffers.map((item: IJobOffer) => (
           <JobOffer key={item.id} jobOffer={item} />
