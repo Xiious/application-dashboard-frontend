@@ -1,25 +1,20 @@
 import { useMutation } from "@tanstack/react-query";
-import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "../store/authStore";
-import { verifyCredentials } from "../api/auth.api";
+import { loginRequest } from "../api/auth.api";
 import type { LoginFormData } from "../schemas/login.schema";
 
 export const useSignin = () => {
-  const navigate = useNavigate();
-
-  const registeredUser = useAuthStore((state) => state.registeredUser);
-  const setLogin = useAuthStore((state) => state.login);
+  const loginSuccess = useAuthStore((state) => state.loginSuccess);
 
   return useMutation({
-    mutationFn: ({ email, password }: LoginFormData) =>
-      verifyCredentials(email, password, registeredUser),
+    mutationFn: (credentials: LoginFormData) => loginRequest(credentials),
 
-    onSuccess: () => {
-      setLogin();
-      navigate("/dashboard");
+    onSuccess: (data) => {
+      console.log(useAuthStore.getState());
+      loginSuccess(data.user, data.access_token);
     },
-    onError: (error: Error) => {
-      console.error(error.message);
+    onError: (error) => {
+      console.error("Erreur de connexion :", error.message);
     },
   });
 };
