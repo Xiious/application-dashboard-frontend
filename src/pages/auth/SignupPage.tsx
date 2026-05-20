@@ -38,7 +38,7 @@ export default function Signup() {
         onSubmit={handleSubmit(handleForm)}
         className="fieldset flex flex-col bg-slate-900/40 border-gray-400 rounded-box w-xs border p-4"
       >
-        {serverError && <p className="text-red-500 mb-4">{serverError}</p>}
+        {serverError && <p className="text-red-400 mb-4">{serverError}</p>}
         <h2 className="fieldset-legend text-xl items-center justify-center pb-4 text-white">
           Créer un compte
         </h2>
@@ -73,7 +73,7 @@ export default function Signup() {
             placeholder="Email..."
           />
           {errors.email && (
-            <p className="text-red-500 pt-2">{errors.email.message}</p>
+            <p className="text-red-400 pt-2">{errors.email.message}</p>
           )}
         </div>
 
@@ -88,7 +88,7 @@ export default function Signup() {
             placeholder="Mot de passe..."
           />
           {errors.password && (
-            <p className="text-red-500 pt-2">{errors.password.message}</p>
+            <p className="text-red-400 pt-2">{errors.password.message}</p>
           )}
         </div>
 
@@ -103,7 +103,7 @@ export default function Signup() {
             placeholder="Mot de passe..."
           />
           {errors.confirmPassword && (
-            <p className="text-red-500 pt-2">
+            <p className="text-red-400 pt-2">
               {errors.confirmPassword.message}
             </p>
           )}
