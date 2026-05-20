@@ -4,9 +4,11 @@ import { loginSchema, type LoginFormData } from "../../schemas/login.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useSignin } from "../../hooks/useSignin";
 import { Link } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 const LoginPages = () => {
-  const { mutate, error } = useSignin();
+  const navigate = useNavigate();
+  const { mutate, error, isPending } = useSignin();
   const {
     register,
     handleSubmit,
@@ -17,8 +19,13 @@ const LoginPages = () => {
   });
 
   const onSubmit: SubmitHandler<LoginFormData> = (data) => {
-    mutate(data);
+    mutate(data, {
+      onSuccess: () => {
+        navigate("/dashboard");
+      },
+    });
   };
+
   return (
     <div className="flex flex-col min-h-[calc(100dvh)] items-center justify-center text-gray-200">
       <HomeLink className="h-32 w-32"></HomeLink>
@@ -65,7 +72,9 @@ const LoginPages = () => {
             </span>
           )}
         </div>
-        <button className="btn btn-neutral mt-2">Connexion</button>
+        <button className="btn btn-neutral mt-2">
+          {isPending ? "Connexion en cours..." : "Connexion"}
+        </button>
         <p className="text-center text-sm mb-2">
           pas de compte ?{" "}
           <Link to="/signup" className="text-blue-400">

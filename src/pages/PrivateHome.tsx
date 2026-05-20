@@ -9,11 +9,13 @@ const getJobOffers = async () => mockJobOffers;
 const getEnterprises = async () => mockEnterprises;
 
 const PrivateHome = () => {
-  const { lastestItem: latestOffer } = useLastItem<IJobOffer>(
+  const { data: latestOffer } = useLastItem<IJobOffer>(
+    ["jobOffers"],
     getJobOffers,
     "createdAt",
   );
-  const { lastestItem: latestEnterprise } = useLastItem<IEnterprise>(
+  const { data: latestEnterprise } = useLastItem<IEnterprise>(
+    ["enterprises"],
     getEnterprises,
     "created_at",
   );

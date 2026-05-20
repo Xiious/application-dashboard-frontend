@@ -1,21 +1,20 @@
-import { useEffect, useState } from "react";
 import type { IEnterprise } from "../../types/enterprise.types";
 import { mockEnterprises } from "../../DB/dbEnterprise";
+import { useQuery } from "@tanstack/react-query";
 import { Enterprise } from "../../components/Card";
 
 const JobOfferListPage = () => {
-  const [Enterprises, setJobOffers] = useState<IEnterprise[]>([]);
-  useEffect(() => {
-    const getData = async () => {
+  const { data: enterprises = [] } = useQuery<IEnterprise[]>({
+    queryKey: ["enterprises"],
+    queryFn: async () => {
       const EnterprisefromDb = await mockEnterprises;
-      setJobOffers(EnterprisefromDb);
-    };
-    getData();
+      return EnterprisefromDb;
+    },
   });
   return (
     <div className="flex-row p-12 rounded-tl-xl">
-      {Enterprises.length > 0 &&
-        Enterprises.map((item: IEnterprise) => (
+      {enterprises.length > 0 &&
+        enterprises.map((item) => (
           <Enterprise key={item.id} enterprise={item} />
         ))}
     </div>

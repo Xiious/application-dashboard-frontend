@@ -1,20 +1,25 @@
-import type { IUser } from "../types/user.types";
+import axios from "axios";
+import type { SignupFormData } from "../schemas/signup.schema";
+import type { LoginFormData } from "../schemas/login.schema";
 
-export const verifyCredentials = async (
-  email: string,
-  password: string,
-  dbUser: IUser | null,
-) => {
-  return new Promise((resolve, reject) => {
-    // temporaire à retirer
-    if (!dbUser) {
-      return reject(new Error("Aucun compte trouvé. Veuillez vous inscrire."));
-    }
+const API_URL = "http://localhost:3000";
+const api = axios.create({
+  baseURL: API_URL,
+  withCredentials: true,
+});
 
-    if (email === dbUser.email && password === dbUser.password) {
-      resolve({ success: true, user: dbUser });
-    } else {
-      reject(new Error("Email ou mot de passe incorrect."));
-    }
-  });
+export const signupRequest = async (data: SignupFormData) => {
+  const { confirmPassword, ...payload } = data;
+
+  const response = await axios.post(`${API_URL}/auth/signup`, payload);
+  return response.data;
+};
+
+export const loginRequest = async (credentials: LoginFormData) => {
+  const response = await api.post("/auth/login", credentials);
+  return response.data;
+};
+
+export const logoutRequest = async () => {
+  await api.post(`/auth/logout`);
 };

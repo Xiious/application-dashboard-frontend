@@ -1,35 +1,47 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
 import type { IUser } from "../types/user.types";
 
 interface AuthState {
-  isAuthenticated: boolean;
-  registeredUser: IUser | null;
-  setRegisteredUser: (user: IUser) => void;
-  login: () => void;
+  isConnected: boolean;
+  registeredUser: Omit<IUser, "password"> | null;
+  accessToken: string | null;
+  loginSuccess: (user: IUser | Omit<IUser, "password">, token: string) => void;
   logout: () => void;
 }
 
 export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
-      isAuthenticated: false,
+      isConnected: false,
       registeredUser: null,
+      accessToken: null,
 
-      setRegisteredUser: (user) => set({ registeredUser: user }),
+      loginSuccess: (user, token) => {
+        const { password, ...userNopassword } = user as IUser;
 
-      login: () =>
         set({
-          isAuthenticated: true,
-        }),
-
-      logout: () =>
+          isConnected: true,
+          registeredUser: userNopassword,
+          accessToken: token,
+        });
+      },
+      logout: () => {
         set({
-          isAuthenticated: false,
-        }),
+          isConnected: false,
+          registeredUser: null,
+          accessToken: null,
+        });
+      },
     }),
     {
       name: "auth-storage",
+      storage: createJSONStorage(() => localStorage),
+      partialize: (state) => ({
+        isConnected: state.isConnected,
+        registeredUser: state.registeredUser,
+        accessToken: state.accessToken,
+      }),
     },
   ),
 );

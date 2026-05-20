@@ -1,23 +1,20 @@
-import { useEffect, useState } from "react";
 import type { IJobOffer } from "../../types/jobOffer.types";
 import { mockJobOffers } from "../../DB/dbJobOffer";
 import { JobOffer } from "../../components/Card";
+import { useQuery } from "@tanstack/react-query";
 
 const JobOfferListPage = () => {
-  const [jobOffers, setJobOffers] = useState<IJobOffer[]>([]);
-  useEffect(() => {
-    const getData = async () => {
+  const { data: jobOffers = [] } = useQuery<IJobOffer[]>({
+    queryKey: ["jobOffers"],
+    queryFn: async () => {
       const jobOfferfromDb = await mockJobOffers;
-      setJobOffers(jobOfferfromDb);
-    };
-    getData();
+      return jobOfferfromDb;
+    },
   });
   return (
     <div className="flex-row p-12 rounded-tl-xl">
       {jobOffers.length > 0 &&
-        jobOffers.map((item: IJobOffer) => (
-          <JobOffer key={item.id} jobOffer={item} />
-        ))}
+        jobOffers.map((item) => <JobOffer key={item.id} jobOffer={item} />)}
     </div>
   );
 };

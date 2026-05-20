@@ -4,8 +4,8 @@ import NavBar from "../components/NavBar";
 import { useAuthStore } from "../store/authStore";
 
 export default function PrivateLayout() {
-  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
-  if (!isAuthenticated) {
+  const isConnected = useAuthStore((state) => state.isConnected);
+  if (!isConnected) {
     return <Navigate to="/login" replace />;
   }
   return (

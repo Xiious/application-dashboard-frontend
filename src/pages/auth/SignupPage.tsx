@@ -3,11 +3,12 @@ import { Link, useNavigate } from "react-router";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signupSchema, type SignupFormData } from "../../schemas/signup.schema";
 import { HomeLink } from "../../components/ui/LinkButton";
-import { useAuthStore } from "../../store/authStore";
+import { signupRequest } from "../../api/auth.api";
+import React from "react";
 
 export default function Signup() {
   const navigate = useNavigate();
-
+  const [serverError, setServerError] = React.useState<string | null>(null);
   const {
     register,
     handleSubmit,
@@ -18,10 +19,14 @@ export default function Signup() {
     reValidateMode: "onSubmit",
   });
 
-  const setRegisteredUser = useAuthStore((state) => state.setRegisteredUser);
-  const handleForm: SubmitHandler<SignupFormData> = (data) => {
-    setRegisteredUser(data);
-    navigate("/login");
+  const handleForm: SubmitHandler<SignupFormData> = async (data) => {
+    try {
+      setServerError(null);
+      await signupRequest(data);
+      navigate("/login");
+    } catch (error: any) {
+      setServerError(error.response?.data?.message);
+    }
   };
 
   return (
@@ -33,6 +38,7 @@ export default function Signup() {
         onSubmit={handleSubmit(handleForm)}
         className="fieldset flex flex-col bg-slate-900/40 border-gray-400 rounded-box w-xs border p-4"
       >
+        {serverError && <p className="text-red-400 mb-4">{serverError}</p>}
         <h2 className="fieldset-legend text-xl items-center justify-center pb-4 text-white">
           Créer un compte
         </h2>
@@ -67,7 +73,7 @@ export default function Signup() {
             placeholder="Email..."
           />
           {errors.email && (
-            <p className="text-red-500 pt-2">{errors.email.message}</p>
+            <p className="text-red-400 pt-2">{errors.email.message}</p>
           )}
         </div>
 
@@ -82,7 +88,7 @@ export default function Signup() {
             placeholder="Mot de passe..."
           />
           {errors.password && (
-            <p className="text-red-500 pt-2">{errors.password.message}</p>
+            <p className="text-red-400 pt-2">{errors.password.message}</p>
           )}
         </div>
 
@@ -97,7 +103,7 @@ export default function Signup() {
             placeholder="Mot de passe..."
           />
           {errors.confirmPassword && (
-            <p className="text-red-500 pt-2">
+            <p className="text-red-400 pt-2">
               {errors.confirmPassword.message}
             </p>
           )}
