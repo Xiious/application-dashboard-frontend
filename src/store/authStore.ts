@@ -6,8 +6,11 @@ interface AuthState {
   isConnected: boolean;
   registeredUser: Omit<IUser, "password"> | null;
   accessToken: string | null;
+  refreshToken: string | null;
   loginSuccess: (user: IUser | Omit<IUser, "password">, token: string) => void;
   logout: () => void;
+  setAccessToken: (newAccessToken: string) => void;
+  setRefreshToken: (newRefreshToken: string) => void;
 }
 
 export const useAuthStore = create<AuthState>()(
@@ -16,6 +19,7 @@ export const useAuthStore = create<AuthState>()(
       isConnected: false,
       registeredUser: null,
       accessToken: null,
+      refreshToken: null,
 
       loginSuccess: (user, token) => {
         const { password, ...userNopassword } = user as IUser;
@@ -31,8 +35,12 @@ export const useAuthStore = create<AuthState>()(
           isConnected: false,
           registeredUser: null,
           accessToken: null,
+          refreshToken: null,
         });
       },
+      setAccessToken: (newAccessToken) => set({ accessToken: newAccessToken }),
+      setRefreshToken: (newRefreshToken) =>
+        set({ refreshToken: newRefreshToken }),
     }),
     {
       name: "auth-storage",

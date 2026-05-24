@@ -10,7 +10,6 @@ export const useSignin = () => {
     mutationFn: (credentials: LoginFormData) => loginRequest(credentials),
 
     onSuccess: (data) => {
-      console.log(useAuthStore.getState());
       loginSuccess(data.user, data.access_token);
     },
     onError: (error) => {

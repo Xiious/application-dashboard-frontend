@@ -49,10 +49,10 @@ function App() {
           <Route path="/login" element={<LoginPage />} />
         </Route>
       </Route>
-
       <Route element={<PrivateRoute />}>
         <Route element={<PrivateLayout />}>
           <Route path="/dashboard" element={<PrivateHome />} />
+
           <Route path="/job-offers">
             <Route index element={<JobOfferListPage />} />
             <Route path=":id" element={<JobOfferDetailsPage />} />
