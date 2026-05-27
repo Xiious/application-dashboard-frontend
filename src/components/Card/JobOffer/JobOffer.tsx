@@ -1,5 +1,5 @@
-import type { IJobOffer } from "../../types/jobOffer.types";
-import Generic from "./Generic";
+import type { IJobOffer } from "../../../types/jobOffer.types";
+import Generic from "../Generic";
 
 interface IJobOfferInfo {
   jobOffer: IJobOffer;

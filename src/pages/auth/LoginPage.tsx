@@ -1,5 +1,5 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
-import { HomeLink } from "../../components/ui/LinkButton";
+import HomeLink from "../../components/ui/HomeLink";
 import { loginSchema, type LoginFormData } from "../../schemas/login.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useSignin } from "../../hooks/useSignin";

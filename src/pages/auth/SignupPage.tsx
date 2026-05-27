@@ -2,7 +2,7 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import { Link, useNavigate } from "react-router";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signupSchema, type SignupFormData } from "../../schemas/signup.schema";
-import { HomeLink } from "../../components/ui/LinkButton";
+import HomeLink from "../../components/ui/HomeLink";
 import { signupRequest } from "../../api/auth.api";
 import React from "react";
 

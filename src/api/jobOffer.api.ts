@@ -1,17 +1,25 @@
 import { axiosInstance } from "./axiosInstance";
-import { type JobOfferData } from "../schemas/jobOffer.schema";
-import { useAuthStore } from "../store/authStore";
+import {
+  type JobOfferData,
+  type JobOfferReviewData,
+} from "../schemas/jobOffer.schema";
 
 export const postJobOffer = async (data: JobOfferData) => {
-  const token = useAuthStore.getState().accessToken;
-  console.log(token);
-
   try {
-    const res = await axiosInstance.post(`/job-offer`, {
+    const res = await axiosInstance.post(`/job-offer/analyze`, {
       textToSend: data.userInput,
     });
     return res.data;
   } catch (error) {
     throw new Error("echec de la communication avec le serveur");
+  }
+};
+
+export const saveJobOfferReview = async (data: JobOfferReviewData) => {
+  try {
+    const res = await axiosInstance.post(`/job-offer`, data);
+    return res.data;
+  } catch (error) {
+    throw new Error("Échec de l'enregistrement de l'offre d'emploi");
   }
 };
