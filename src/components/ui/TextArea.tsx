@@ -1,12 +1,10 @@
 import { forwardRef } from "react";
-import TextareaAutosize from "react-textarea-autosize";
+import TextareaAutosize, {
+  type TextareaAutosizeProps,
+} from "react-textarea-autosize";
 
-type TextAreaAttr = {
-  id: string;
-  name: string;
+type TextAreaAttr = TextareaAutosizeProps & {
   label: string;
-  required?: boolean;
-  className?: string;
 };
 
 const TextArea = forwardRef<HTMLTextAreaElement, TextAreaAttr>(

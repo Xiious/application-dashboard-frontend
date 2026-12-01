@@ -5,6 +5,7 @@ import { signupSchema, type SignupFormData } from "../../schemas/signup.schema";
 import HomeLink from "../../components/ui/HomeLink";
 import { signupRequest } from "../../api/auth.api";
 import React from "react";
+import axios from "axios";
 
 export default function Signup() {
   const navigate = useNavigate();
@@ -14,7 +15,7 @@ export default function Signup() {
     handleSubmit,
     clearErrors,
     formState: { errors },
-  } = useForm<SignupFormData>({
+  } = useForm({
     resolver: zodResolver(signupSchema),
     reValidateMode: "onSubmit",
   });
@@ -24,8 +25,12 @@ export default function Signup() {
       setServerError(null);
       await signupRequest(data);
       navigate("/login");
-    } catch (error: any) {
-      setServerError(error.response?.data?.message);
+    } catch (error: unknown) {
+      if (axios.isAxiosError(error)) {
+        setServerError(error.response?.data?.message);
+      } else {
+        setServerError("Erreur inattendue");
+      }
     }
   };
 

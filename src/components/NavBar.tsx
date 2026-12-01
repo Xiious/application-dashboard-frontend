@@ -4,7 +4,7 @@ import { useAuthStore } from "../store/authStore";
 const NavBar = () => {
   const setLogout = useAuthStore((state) => state.logout);
   return (
-    <div className="navbar bg-[#1C1C1C] shadow-sm z-30">
+    <div className="navbar bg-[#1C1C1C] shadow-sm z-30 text-gray-200">
       <div className="navbar-start"></div>
       <div className="flex-1 navbar-center">
         <Link to={"/dashboard"} className="whitespace-nowrap font-bold text-xl">
@@ -32,7 +32,7 @@ const NavBar = () => {
           </div>
           <ul
             tabIndex={-1}
-            className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+            className="menu menu-sm dropdown-content bg-[#1C1C1C] rounded-box z-1 mt-3 w-52 p-2 shadow"
           >
             <li>
               <a className="justify-between">

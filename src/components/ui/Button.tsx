@@ -13,7 +13,7 @@ const Button = ({
     <button
       type={type}
       onClick={onClick}
-      className="btn bg-base-200  text-base-content border-base-content/20"
+      className="btn bg-base-200  text-gray-200 border-base-content/20"
     >
       {children}
     </button>

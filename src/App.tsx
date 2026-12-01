@@ -1,5 +1,5 @@
 import { Route, Routes } from "react-router-dom";
-import { LoginPage, SignupPage } from "./pages/auth";
+import { LoginPage, LoginSuccessPage, SignupPage } from "./pages/auth";
 import { PublicRoute, PrivateRoute } from "./guards";
 import { PublicLayout, PrivateLayout } from "./layouts";
 import { Home, PrivateHome, NotFoundPage } from "./pages";
@@ -47,6 +47,7 @@ function App() {
         <Route element={<PublicRoute />}>
           <Route path="/signup" element={<SignupPage />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/login-success" element={<LoginSuccessPage />} />
         </Route>
       </Route>
       <Route element={<PrivateRoute />}>

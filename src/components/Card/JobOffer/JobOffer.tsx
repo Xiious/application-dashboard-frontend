@@ -6,7 +6,10 @@ interface IJobOfferInfo {
 }
 const JobOffer = ({ jobOffer }: IJobOfferInfo) => {
   return (
-    <Generic title="Offre d'emploi :" className="h-full overflow-hidden mb-6">
+    <Generic
+      title="Offre d'emploi :"
+      className="h-full overflow-hidden mb-6 text-gray-200"
+    >
       <ul className="flex flex-col gap-2">
         <li>Lien vers l'offre : {jobOffer.source_link}</li>
         <li>Intitulé : {jobOffer.title}</li>

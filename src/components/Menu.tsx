@@ -24,7 +24,9 @@ const Menu = () => {
           <Link to={"/applications"}>Candidatures</Link>
         </li>
         <li className="pb-2 mb-2">
-          <Link to={"/job-offers/new"}>Créer une offres d'emploi </Link>
+          <Link to={"/job-offers/new"} data-cy="create-job-offer-link">
+            Créer une offres d'emploi{" "}
+          </Link>
         </li>
         <li className="pb-2 mb-2">
           <Link to={"/enterprises"}> Entreprises stockées</Link>

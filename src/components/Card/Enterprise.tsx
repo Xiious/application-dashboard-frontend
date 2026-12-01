@@ -6,12 +6,12 @@ interface IEnterpriseInfo {
 }
 const Enterprise = ({ enterprise }: IEnterpriseInfo) => {
   return (
-    <Generic title="Entreprise :" className="h-full mb-6">
+    <Generic title="Entreprise :" className="h-full mb-6 text-gray-200">
       <ul className="flex flex-col gap-2">
         <li className="">Nom : {enterprise.name}</li>
         <li className="line-clamp-4">Déscription : {enterprise.description}</li>
         <li className="">
-          Technologie utilisé : {enterprise.technical_information}
+          Technologie utilisée : {enterprise.technical_information}
         </li>
         <li className="">Contact : {enterprise.contact_information}</li>
       </ul>

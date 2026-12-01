@@ -20,7 +20,7 @@ const PrivateHome = () => {
     "created_at",
   );
   return (
-    <div className="flex gap-6  p-6 rounded-tl-xl h-full">
+    <div className="flex gap-6  p-6 rounded-tl-xl h-full text-gray-200">
       <div className="h-full flex flex-col gap-6 w-2/3">
         <Link to="/applications" className=" h-3/5 w-full">
           <Generic title="Candidature : " className="h-full overflow-hidden">

@@ -2,8 +2,14 @@ import { z } from "zod";
 
 export const signupSchema = z
   .object({
-    firstname: z.string().optional(),
-    lastname: z.string().optional(),
+    firstname: z
+      .string()
+      .optional()
+      .transform((val) => (val === "" ? undefined : val)),
+    lastname: z
+      .string()
+      .optional()
+      .transform((val) => (val === "" ? undefined : val)),
     email: z
       .string()
       .min(1, "L'email est requis")
