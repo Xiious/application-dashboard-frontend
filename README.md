@@ -1,73 +1,47 @@
-# React + TypeScript + Vite
+# Application Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Application web full-stack dédiée au suivi et à l'organisation de la recherche d'emploi (CRM candidat). Elle permet de centraliser les offres, de structurer les candidatures et de suivre les relances depuis une interface unique.
 
-Currently, two official plugins are available:
+> **Statut du projet :** En cours de développement actif.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Fonctionnalités implémentées
 
-## React Compiler
+- **Authentification sécurisée :** inscription, connexion par email/mot de passe avec rotation de tokens JWT (Access / Refresh) et connexion via Google OAuth2.
+- **Capture et analyse d'offres par IA :** collage d'une offre d'emploi brute et extraction automatique des informations clés (poste, entreprise, compétences, contrat) via l'API Groq (`llama-3.3-70b-versatile`), suivie d'une validation manuelle avant enregistrement en base de données.
+- **Gestion des candidatures :** création, modification et suivi de l'avancement des offres enregistrées.
+- **Tests End-to-End :** scénarios de tests automatisés avec Cypress (connexion et création d'offres).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Roadmap (en cours / prévu)
 
-## Expanding the ESLint configuration
+- **Suivi d'activité :** tableau de bord statistique et gestion des relances.
+- **Atelier de rédaction :** gestion de modèles de mails et de lettres de motivation.
+- **Portfolio candidat :** génération d'un CV interactif personnalisable.
+- **Déploiement :** mise en production conteneurisée via Docker.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Stack technique
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Front-end :** React, TypeScript, Tailwind CSS, daisyUI, React Router, Zustand, TanStack Query, React Hook Form, Zod, Axios
+- **Back-end :** NestJS, TypeScript, Prisma ORM
+- **Base de données :** MySQL
+- **IA :** API Groq (`llama-3.3-70b-versatile`)
+- **Tests & Outils :** Cypress (E2E), Docker, Git
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Aperçu
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+à venir.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Installation en local
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Installation en local
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+> **Prérequis :** Le serveur back-end doit être installé et lancé au préalable. Il est disponible sur le dépôt [application-dashboard-backend](https://github.com/Xiious/application-dashboard-backend).
+
+1. Cloner le dépôt :
+   `git clone https://github.com/Xiious/application-dashboard-frontend.git`
+2. Accéder au dossier du projet :
+   `cd application-dashboard-frontend`
+3. Installer les dépendances :
+   `npm install`
+4. Copier le fichier `.env.example` en `.env` et renseigner les variables d'environnement (URL de l'API et identifiants Google OAuth).
+5. Lancer le serveur de développement front-end :
+   `npm run dev`
